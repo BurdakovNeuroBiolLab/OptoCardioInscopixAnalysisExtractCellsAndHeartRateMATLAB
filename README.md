@@ -1,4 +1,4 @@
-# OptoCardioInscopixAnalysisExtractCellsAndHeartRate: HEKA / pupil alignment (MATLAB)
+# OptoCardioInscopixAnalysisExtractCellsAndHeartRate: HEKA / pupil alignment (MATLAB and Python)
 
 Aligns the HEKA recording (ECG, running, laser, sync channels) and the
 DeepLabCut pupil tracking to the Inscopix cell traces, and plots the cell map
@@ -28,6 +28,19 @@ calls the others.
 | `decideBurstLabel.m` | Turns the model's class probabilities into labels, leaning to reject |
 | `ECGBurstModel.mat` | The trained ECG burst model |
 | `Nik_and_Mattia_HeartRate_code_vs_Claude.md` | Comparison of the two heart-rate methods |
+| `export_burst_model_for_python.m` | Run once in MATLAB: writes `ECGBurstModel_python.mat` (the burst model's trees as plain arrays) for the Python version |
+
+Python version (same steps and the same output file):
+
+| File | Contents |
+|---|---|
+| `A_Parent_Align_Heka_Pupil_Inscopix.py` | Parent script, as the `.m` |
+| `pupil_circle_fit.py` | `pupilCircleFit.m` |
+| `cell_traces.py` | Reading the cell traces, props and cell map (as `plot_cellmap_and_traces.m`, without the figure) |
+| `extract_heka_data_grin.py` | `Extract_HekaData_GRIN.m` and `alignPupilToHeka.m` |
+| `heart_rate.py` | R-peak detection (`nikMattia`, `claude`), `continuous_hrv_mouse`, `dfa_alpha1_local`, `flag_bad_ibi` |
+| `ecg_burst_model.py` | `extractBurstFeatures`, `decideBurstLabel`, `classifyECGBursts` and the forest from `ECGBurstModel_python.mat` |
+| `matlab_compat.py` | MATLAB behaviour the port relies on (round, movmean / movmedian windows, prctile, findpeaks, bandpass, ...) |
 
 ## Usage
 
@@ -45,6 +58,36 @@ If a folder has several cell props, traces or map files, the ones with
 `cnmfe` in their name are used (`preferPattern` in
 `plot_cellmap_and_traces.m`).
 Files starting with `._` (macOS resource files) are ignored by every script.
+
+### Python
+
+Needs Python 3 with numpy, scipy, matplotlib and tifffile (or Pillow):
+
+```bash
+pip install numpy scipy matplotlib tifffile
+```
+
+```bash
+python A_Parent_Align_Heka_Pupil_Inscopix.py "D:/data/m954/day1"
+```
+
+Without a folder it uses the current folder if it holds a `*zoompup*.csv`,
+otherwise it asks for one. Settings are at the top of the script (same names
+as the `.m`, in capitals). It saves the same `<traces>_hekaAligned.mat`
+(readable by `select_cells_gui` and by `isx_viewer.py`), plus
+`<traces>_laserTrains.csv`, and opens `isx_viewer.py` from
+OptoCardioInscopixCellFinder if that repository is next to this one.
+
+The laser classification needs `ECGBurstModel_python.mat`: MATLAB's
+TreeBagger model cannot be read by Python, so run
+`export_burst_model_for_python` once in MATLAB (in this folder) and commit
+the file it writes. It stores test inputs with MATLAB's scores, and Python
+refuses the model if its trees do not give the same scores. Without the
+file, the trains are found and saved but not classified.
+
+The Python version follows the MATLAB code step by step, but the ECG
+band-pass filter (`bandpass`) and `findpeaks` are re-implementations, so
+R-peak times and burst features can differ slightly from MATLAB.
 
 ## Scripts
 
