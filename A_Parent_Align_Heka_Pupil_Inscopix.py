@@ -9,6 +9,7 @@ pulse train keep / misfire / reject with the ECG burst model.
 
     python A_Parent_Align_Heka_Pupil_Inscopix.py "D:/data/m954/day1"
     python A_Parent_Align_Heka_Pupil_Inscopix.py          # current folder, or choose one
+    python A_Parent_Align_Heka_Pupil_Inscopix.py FOLDER --no-viewer   # don't open isx_viewer
 
 In Spyder: set FOLDER below (or leave it empty to be asked) and press Run (F5).
 
@@ -108,8 +109,9 @@ def warn(msg):
 def choose_folder():
     if FOLDER:
         return FOLDER
-    if len(sys.argv) > 1:
-        return sys.argv[1]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if args:
+        return args[0]
     cwd = os.getcwd()
     if any("zoompup" in f for f in os.listdir(cwd)):
         return cwd
@@ -449,10 +451,10 @@ def main():
         print(f"Saved {aligned_file}")
 
     # ---------------------------------------------------------- viewer and figures
-    if OPEN_CELL_VIEWER:
+    if OPEN_CELL_VIEWER and "--no-viewer" not in sys.argv[1:]:
         viewer = find_cell_viewer()
         if viewer:
-            subprocess.Popen([sys.executable, viewer, folder], cwd=os.path.dirname(viewer))
+            subprocess.Popen([sys.executable, viewer, folder, "--no-merge-prompt"], cwd=os.path.dirname(viewer))
             print(f"Opened {os.path.basename(viewer)} on {folder}")
         else:
             print("isx_viewer.py not found (set CELL_VIEWER, or clone OptoCardioInscopixCellFinder "
