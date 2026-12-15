@@ -3,7 +3,9 @@
 % burst model (ECGBurstModel.mat, a TreeBagger object that only MATLAB can
 % read) as plain arrays to ECGBurstModel_python.mat, which
 % A_Parent_Align_Heka_Pupil_Inscopix.py uses to label the laser trains with
-% exactly the same model. Commit ECGBurstModel_python.mat afterwards.
+% exactly the same model. Commit ECGBurstModel_python.mat afterwards
+% (the Python scripts, in OptoCardioInscopixCellFinder, find it when the
+% two repositories are side by side, or copy it next to them).
 %
 % Run it again whenever ECGBurstModel.mat is retrained.
 
