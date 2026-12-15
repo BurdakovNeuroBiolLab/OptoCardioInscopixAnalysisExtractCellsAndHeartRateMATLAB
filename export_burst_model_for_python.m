@@ -7,6 +7,9 @@
 % (where the Python scripts are) when that repository is next to this one.
 % Commit ECGBurstModel_python.mat afterwards.
 %
+% Without MATLAB: export_burst_model_python.py in OptoCardioInscopixCellFinder
+% writes the same file (without MATLAB's test scores).
+%
 % Run it again whenever ECGBurstModel.mat is retrained.
 
 here = fileparts(mfilename('fullpath'));

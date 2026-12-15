@@ -6,9 +6,9 @@ and traces with running, heart rate, RMSSD, laser and pupil underneath.
 
 The Python version of the alignment (`A_Parent_Align_Heka_Pupil_Inscopix.py`)
 is in [OptoCardioInscopixCellFinder](https://github.com/BurdakovNeuroBiolLab/OptoCardioInscopixCellFinder);
-it needs `ECGBurstModel_python.mat` from this repository (see
-`export_burst_model_for_python.m`) and finds it when the two repositories
-are cloned side by side.
+its copy of the burst model, `ECGBurstModel_python.mat`, is made from this
+repository's `ECGBurstModel.mat` with `export_burst_model_python.py` there
+(no MATLAB needed) or `export_burst_model_for_python.m` here.
 
 Its input is the Inscopix export of a recording, from IDPS or from
 [OptoCardioInscopixCellFinder](https://github.com/BurdakovNeuroBiolLab/OptoCardioInscopixCellFinder) (same file names), plus the HEKA and pupil files.
