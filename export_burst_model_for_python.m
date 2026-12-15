@@ -3,9 +3,9 @@
 % burst model (ECGBurstModel.mat, a TreeBagger object that only MATLAB can
 % read) as plain arrays to ECGBurstModel_python.mat, which
 % A_Parent_Align_Heka_Pupil_Inscopix.py uses to label the laser trains with
-% exactly the same model. Commit ECGBurstModel_python.mat afterwards
-% (the Python scripts, in OptoCardioInscopixCellFinder, find it when the
-% two repositories are side by side, or copy it next to them).
+% exactly the same model. It is also copied into OptoCardioInscopixCellFinder
+% (where the Python scripts are) when that repository is next to this one.
+% Commit ECGBurstModel_python.mat afterwards.
 %
 % Run it again whenever ECGBurstModel.mat is retrained.
 
@@ -85,4 +85,16 @@ pyModel.checkScore = scoreForest;          % columns in pyModel.classNames order
 
 outFile = fullfile(here, 'ECGBurstModel_python.mat');
 save(outFile, 'pyModel', '-v7');
-fprintf('Saved %s (%d trees). Commit it so the Python script can use it.\n', outFile, nTrees);
+fprintf('Saved %s (%d trees).\n', outFile, nTrees);
+
+% Also copy it into OptoCardioInscopixCellFinder (where the Python script is)
+% when that repository is cloned next to this one
+cellFinder = fullfile(fileparts(here), 'OptoCardioInscopixCellFinder');
+if isfolder(cellFinder)
+    copyfile(outFile, fullfile(cellFinder, 'ECGBurstModel_python.mat'));
+    fprintf('Copied it to %s\n', cellFinder);
+    fprintf('Commit and push it in both repositories.\n');
+else
+    fprintf(['OptoCardioInscopixCellFinder not found next to this folder: copy ' ...
+             'ECGBurstModel_python.mat there by hand, then commit and push it.\n']);
+end
