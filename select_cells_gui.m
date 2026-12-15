@@ -16,7 +16,7 @@ function select_cells_gui(guiData)
 %                 keep / misfire / reject) on the same time axis.
 % Unselected ROIs and traces are yellow; each selected cell gets its own
 % colour on the map and in the traces. The behaviour follows the results
-% viewer (isx_viewer.py) of OptoCardioInscopixCellFinder.
+% viewer (isx_viewer.py) of OptoCardioInscopixCellFinderPYTHON.
 %
 % "Finish and save..." asks where to save and writes, for the selected cells:
 %   <name>.csv          time (s) + one column per selected cell, with the

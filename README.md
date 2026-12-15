@@ -1,17 +1,17 @@
-# OptoCardioInscopixAnalysisExtractCellsAndHeartRateMatlab: HEKA / pupil alignment (MATLAB)
+# OptoCardioInscopixAnalysisExtractCellsAndHeartRateMATLAB: HEKA / pupil alignment (MATLAB)
 
 Aligns the HEKA recording (ECG, running, laser, sync channels) and the
 DeepLabCut pupil tracking to the Inscopix cell traces, and plots the cell map
 and traces with running, heart rate, RMSSD, laser and pupil underneath.
 
 The Python version of the alignment (`A_Parent_Align_Heka_Pupil_Inscopix.py`)
-is in [OptoCardioInscopixCellFinder](https://github.com/BurdakovNeuroBiolLab/OptoCardioInscopixCellFinder);
+is in [OptoCardioInscopixCellFinderPYTHON](https://github.com/BurdakovNeuroBiolLab/OptoCardioInscopixCellFinderPYTHON);
 its copy of the burst model, `ECGBurstModel_python.mat`, is made from this
 repository's `ECGBurstModel.mat` with `export_burst_model_python.py` there
 (no MATLAB needed) or `export_burst_model_for_python.m` here.
 
 Its input is the Inscopix export of a recording, from IDPS or from
-[OptoCardioInscopixCellFinder](https://github.com/BurdakovNeuroBiolLab/OptoCardioInscopixCellFinder) (same file names), plus the HEKA and pupil files.
+[OptoCardioInscopixCellFinderPYTHON](https://github.com/BurdakovNeuroBiolLab/OptoCardioInscopixCellFinderPYTHON) (same file names), plus the HEKA and pupil files.
 
 ## Files
 
@@ -34,7 +34,7 @@ calls the others.
 | `decideBurstLabel.m` | Turns the model's class probabilities into labels, leaning to reject |
 | `ECGBurstModel.mat` | The trained ECG burst model |
 | `Nik_and_Mattia_HeartRate_code_vs_Claude.md` | Comparison of the two heart-rate methods |
-| `export_burst_model_for_python.m` | Run once in MATLAB: writes `ECGBurstModel_python.mat` (the burst model's trees as plain arrays) for the Python version in OptoCardioInscopixCellFinder |
+| `export_burst_model_for_python.m` | Run once in MATLAB: writes `ECGBurstModel_python.mat` (the burst model's trees as plain arrays) for the Python version in OptoCardioInscopixCellFinderPYTHON |
 
 ## Usage
 
@@ -42,7 +42,7 @@ Add this repository's folder to the MATLAB path, set the current folder to the
 recording folder and run `A_Parent_Align_Heka_Pupil_Inscopix`
 by name. Each recording folder holds exactly one of each:
 
-- `*celltrace.csv`: cell traces (IDPS export or [OptoCardioInscopixCellFinder](https://github.com/BurdakovNeuroBiolLab/OptoCardioInscopixCellFinder))
+- `*celltrace.csv`: cell traces (IDPS export or [OptoCardioInscopixCellFinderPYTHON](https://github.com/BurdakovNeuroBiolLab/OptoCardioInscopixCellFinderPYTHON))
 - `*celltrace-props.csv`: IDPS cell props
 - `*cellmap.tif` / `*cellmap.tiff`: cell map with white ROI outlines
 - `*L.mat`: HEKA export
@@ -112,7 +112,7 @@ Files starting with `._` (macOS resource files) are ignored by every script.
   (trains coloured keep / misfire / reject) on the same time axis. Each
   selected cell gets its own colour on the map and in the traces, as in the
   results viewer of
-  [OptoCardioInscopixCellFinder](https://github.com/BurdakovNeuroBiolLab/OptoCardioInscopixCellFinder).
+  [OptoCardioInscopixCellFinderPYTHON](https://github.com/BurdakovNeuroBiolLab/OptoCardioInscopixCellFinderPYTHON).
   "Finish and save..." writes `<name>.csv` (time + the selected cells'
   traces, with status and colour header rows), `<name>.mat` (the selected
   traces, names, colours and centroids with pupil, running, heart rate, HRV,
